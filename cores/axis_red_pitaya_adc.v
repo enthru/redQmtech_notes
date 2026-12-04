@@ -10,7 +10,10 @@ module axis_red_pitaya_adc (
 
     // Master AXI Stream interface
     output wire        m_axis_tvalid,
-    output wire [31:0] m_axis_tdata
+    output wire [31:0] m_axis_tdata,
+
+    // decoded samples for adc_snapshot
+    output wire [15:0] raw_data
 );
 
 // Randomizer decode
@@ -36,5 +39,6 @@ assign m_axis_tvalid = 1'b1;
 
 // I'm already using ADC in 2s complement
 assign m_axis_tdata = {dat_a_reg, dat_a_reg};
+assign raw_data     = dat_a_reg;
 
 endmodule

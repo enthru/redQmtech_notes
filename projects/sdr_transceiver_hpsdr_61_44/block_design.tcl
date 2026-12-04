@@ -92,6 +92,14 @@ cell axis_red_pitaya_adc adc_0 {} {
   adc_dat_a ibufds_a/IBUF_OUT
 }
 
+# Raw ADC capture on hub port 2 (0x44000000), for noise / bit checks
+cell adc_snapshot snap_0 {} {
+  aclk pll_0/clk_out1
+  adc_data adc_0/raw_data
+  cap_locked pll_0/locked
+  B_BRAM hub_0/B02_BRAM
+}
+
 # DAC
 
 # Create axis_red_pitaya_dac
