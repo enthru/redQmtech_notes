@@ -920,7 +920,7 @@ void process_ep2(uint8_t *frame)
       /* set output pins */
       ptt = frame[0] & 0x01;
       att = frame[3] & 0x03;
-      preamp = ptt | (*gpio_in & 1) ? 0 : (frame[3] & 0x04) >> 2 | (rx_att_data == 0);
+      preamp = ptt | (*gpio_in & 1) ? 0 : (frame[3] & 0x04) >> 2;
       *gpio_out = (frame[2] & 0x1e) << 3 | att << 2 | preamp << 1 | ptt;
 
       /* set rx sample rate */
